@@ -1,43 +1,61 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Fix MyCity</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Fix MyCity</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
+```
+<!-- NAVBAR -->
 <header class="navbar">
-  <div class="logo">Fix MyCity</div>
+    <div class="logo">Fix MyCity</div>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="report.html">Report</a>
-  </nav>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="report.html">Report Issue</a>
+    </nav>
 </header>
 
-<!-- HEADER BANNER -->
-<section class="dashboard-header">
-
-  <img src="https://cdn-icons-png.flaticon.com/512/942/942748.png" alt="dashboard">
-
-  <div>
-    <h1>Community Issues Dashboard 📊</h1>
-    <p>Track and monitor all reported civic issues in your city.</p>
-  </div>
-
-</section>
-
-<!-- ISSUE LIST -->
+<!-- DASHBOARD -->
 <section class="dashboard">
 
-  <div id="issueList" class="issue-list"></div>
+    <h1 style="margin-bottom:30px;">
+        📊 Community Issues Dashboard
+    </h1>
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2 id="totalIssues">0</h2>
+            <p>Total Issues</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="pendingIssues">0</h2>
+            <p>Pending Issues</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="resolvedIssues">0</h2>
+            <p>Resolved Issues</p>
+        </div>
+
+    </div>
+
+    <!-- ISSUES -->
+    <div id="issueList" class="issue-list">
+
+    </div>
 
 </section>
 
 <script src="app.js"></script>
+```
 
 </body>
 </html>

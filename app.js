@@ -1,56 +1,89 @@
-document.getElementById("issueForm")?.addEventListener("submit", function(e) {
-  e.preventDefault();
+// =======================
+// FIX MYCITY APP
+// =======================
 
-  let issue = {
-    name: document.getElementById("name").value,
-    type: document.getElementById("type").value,
-    desc: document.getElementById("desc").value,
-    location: document.getElementById("location").value,
-    status: "Pending",
-    date: new Date().toLocaleDateString()
-  };
+// REPORT FORM
+const issueForm = document.getElementById("issueForm");
 
-  let issues = JSON.parse(localStorage.getItem("issues")) || [];
-  issues.push(issue);
+if (issueForm) {
+  issueForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  localStorage.setItem("issues", JSON.stringify(issues));
+    const issue = {
+      id: Date.now(),
+      name: document.getElementById("name").value,
+      type: document.getElementById("type").value,
+      desc: document.getElementById("desc").value,
+      location: document.getElementById("location").value,
+      status: "Pending",
+      date: new Date().toLocaleDateString()
+    };
 
-  alert("Issue submitted successfully!");
-  this.reset();
-});
+    let issues = JSON.parse(localStorage.getItem("issues")) || [];
 
-window.onload = function () {
-  loadIssues();
-};
+    issues.push(issue);
 
-function loadIssues() {
-  let issues = JSON.parse(localStorage.getItem("issues")) || [];
-  displayIssues(issues);
+    localStorage.setItem("issues", JSON.stringify(issues));
+
+    alert("Issue submitted successfully! 🚀");
+
+    issueForm.reset();
+  });
 }
 
-function displayIssues(issues) {
-  let issueList = document.getElementById("issueList");
+// DASHBOARD
+window.addEventListener("DOMContentLoaded", () => {
+  const issueList = document.getElementById("issueList");
+
   if (!issueList) return;
 
-  issueList.innerHTML = "";
+  let issues = JSON.parse(localStorage.getItem("issues")) || [];
 
+  // Statistics
+  const totalIssues = document.getElementById("totalIssues");
+  const pendingIssues = document.getElementById("pendingIssues");
+  const resolvedIssues = document.getElementById("resolvedIssues");
+
+  if (totalIssues) totalIssues.textContent = issues.length;
+
+  if (pendingIssues) {
+    pendingIssues.textContent = issues.filter(
+      issue => issue.status === "Pending"
+    ).length;
+  }
+
+  if (resolvedIssues) {
+    resolvedIssues.textContent = issues.filter(
+      issue => issue.status === "Resolved"
+    ).length;
+  }
+
+  // No issues
   if (issues.length === 0) {
-    issueList.innerHTML = "<p>No issues reported yet 🚧</p>";
+    issueList.innerHTML = `
+      <div class="card">
+        <h3>No Issues Reported Yet 🚧</h3>
+        <p>Be the first to report an issue.</p>
+      </div>
+    `;
     return;
   }
 
-  issues.forEach((issue) => {
-    let card = document.createElement("div");
-    card.classList.add("card");
+  // Display issues
+  issues.forEach(issue => {
+    const card = document.createElement("div");
+
+    card.className = "card";
 
     card.innerHTML = `
       <h3>${issue.type}</h3>
-      <p><b>Name:</b> ${issue.name}</p>
-      <p><b>Location:</b> ${issue.location}</p>
+      <p><strong>Reported By:</strong> ${issue.name}</p>
+      <p><strong>Location:</strong> ${issue.location}</p>
       <p>${issue.desc}</p>
-      <span class="status">${issue.status}</span>
+      <p><strong>Date:</strong> ${issue.date}</p>
+      <span class="status pending">${issue.status}</span>
     `;
 
     issueList.appendChild(card);
   });
-}
+});
