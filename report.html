@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Issue - Fix MyCity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">Fix MyCity</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<section class="report-page">
+
+  <!-- LEFT SIDE IMAGE -->
+  <div class="report-image">
+    <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" alt="report">
+  </div>
+
+  <!-- RIGHT SIDE FORM -->
+  <div class="form-container">
+
+    <h1>Report an Issue 🚧</h1>
+
+    <p>Help your city by reporting civic problems around you.</p>
+
+    <form id="issueForm">
+
+      <input type="text" id="name" placeholder="Your Name" required>
+
+      <select id="type" required>
+        <option value="">Select Issue Type</option>
+        <option>Pothole</option>
+        <option>Streetlight</option>
+        <option>Garbage</option>
+        <option>Water Leakage</option>
+      </select>
+
+      <textarea id="desc" placeholder="Describe the issue" required></textarea>
+
+      <input type="text" id="location" placeholder="Location" required>
+
+      <button type="submit" class="btn">Submit Issue</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<script src="app.js"></script>
+
+</body>
+</html>
